@@ -1,0 +1,542 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Body */
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: #0f1923;
+}
+
+/* Navbar */
+header {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15,25,35,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  color: #ff4655;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+nav a {
+  margin-left: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+  font-family:'Rajdhani', sans-serif;
+}
+nav a:hover { color: #ff4655; }
+
+/* Tamppilan home atas */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.bg-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: -1;
+}
+.hero-text h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 4rem;
+  color: #ff4655;
+  text-shadow: 0 0 20px #ff4655;
+  margin-bottom: 10px;
+}
+.hero-text p { 
+  font-size: 1.2rem; 
+  color: #ffff;
+}
+
+/* Section: Your Agents */
+.your-agents {
+  position: relative;
+  background: #ff4655; /* merah khas Valorant */
+  color: #fff;
+  padding: 80px 10%;
+  overflow: hidden; /* biar clip-path rapi */
+  clip-path: polygon(0 8%, 100% 0, 100% 92%, 0% 100%);
+}
+
+/* Layer abstrak dekorasi */
+.your-agents::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  z-index: 0;
+}
+
+.agents-content {
+  position: relative;
+  z-index: 2; /* biar isi tetap di atas dekorasi */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+
+.agents-image img {
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
+  transition: transform 0.3s ease;
+  
+}
+
+.agents-image .bg-number {
+  position: absolute;
+  font-size: 500px;       /* besar */
+  font-weight: 5000;
+  color: rgba(255, 255, 255, 0.5); /* samar */
+  top: 50%;
+  left: 50%;
+  transform: translate(-130%, -50%); /* biar pas ditengah gambar */
+  pointer-events: none;  /* ga ganggu klik */
+  
+}
+
+.agents-text {
+  max-width: 600px;
+}
+
+.agents-text h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.agents-text .subtitle {
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.agents-text p {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.agents-text .btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #0f1923; /* hitam-biru khas Valorant */
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.agents-text .btn:hover {
+  background: #1a2735;
+}
+
+/* Section Your Maps */
+.your-maps {
+  position: relative;
+  padding: 100px 10%;
+  background: #f9f9f9;
+  overflow: hidden;
+}
+
+/* Ornamen teks besar di belakang */
+.your-maps::before {
+  content: "PLACE";
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  font-size: 12rem;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.05); /* transparan samar */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Ornamen abstrak diagonal */
+.your-maps::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -50px;
+  width: 300px;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,70,85,0.15), rgba(0,0,0,0.05));
+  clip-path: polygon(0 0, 100% 0, 70% 100%, 0% 100%);
+  z-index: 0;
+}
+
+.maps-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+  z-index: 2; /* biar di atas ornamen */
+}
+
+.maps-text {
+  flex: 1;
+}
+
+.maps-text h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #0f1923;
+}
+
+.maps-text .subtitle {
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.maps-text p {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.maps-image {
+  flex: 1;
+  text-align: right;
+}
+
+.maps-image img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+/* Section */
+section {
+  padding: 80px 10%;
+  position: relative;
+}
+
+/* News Grid */
+.news {
+  background: #1a1f2e;
+  clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+}
+
+.news-page h1 {
+  color: #ffff; /* merah khas Valorant */
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.news h2 {
+  margin-bottom: 40px;
+  text-align: center;
+  color: #ff4655;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+.news-card {
+  background: #ffff;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.news-card:hover { transform: scale(1.05); }
+.news-card .img {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+}
+.news-card h3 {
+  padding: 15px 15px 5px; 
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #0f1923;
+}
+
+.news-card p {
+  padding: 0 15px 15px;
+  font-size: 0.9rem;
+  color: #333;
+  line-height: 1.4;
+  margin: 0;
+}
+
+
+
+/* Agents */
+/* Agents Section */
+.agents {
+  background: #0f1923;
+  clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+  padding-bottom: 100px;
+}
+.agents h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #ffff;
+  font-size:3rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: bold;
+}
+
+/* Grid kecil (TCG style) */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+
+.agent-card {
+  width: 120px;
+  height: 170px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  cursor: pointer;
+  background: #0f1923;
+}
+
+.agent-card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255,70,85,0.7);
+}
+
+
+.agent-grid.big {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.agent-grid.big .agent-card {
+  width: 220px;
+  height: 350px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.agent-grid.big .agent-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255,70,85,0.7);
+}
+
+.agent-grid.big .agent-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.agent-grid.big .agent-card .agent-name {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
+}
+
+/* Maps Page */
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+.map-card {
+  position: relative;
+  height: 200px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.map-card:hover { transform: scale(1.05); }
+.map-overlay {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  padding: 15px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+}
+
+.maps-page h1 {
+  color: #ffff; /* merah khas Valorant */
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+
+/* News Page */
+.news-page .news-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.news-page .news-card p {
+  padding: 0 15px 20px;
+  font-size: 0.9rem;
+  color: #0f1923;
+}
+
+
+.btn-view {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #0f1923;   
+  color: #fff;          
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 2px solid #0f1923;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-view:hover {
+  background: #fff;     
+  color: #0f1923;     
+  border: 2px solid #fff;
+  box-shadow: 0 0 15px rgba(255,70,85,0.6); 
+  transform: scale(1.1);
+}
+
+
+
+/* ===================== RESPONSIVE ===================== */
+
+/* Tablet: max-width 768px */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 20px;
+  }
+  
+  nav a {
+    margin-left: 15px;
+    margin-top: 10px;
+  }
+  
+  .hero-text h1 {
+    font-size: 3rem;
+  }
+  
+  .hero-text p {
+    font-size: 1rem;
+  }
+  
+  .agents-content, .maps-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+  
+  .agents-text, .maps-text {
+    max-width: 100%;
+  }
+  
+  .agents-image img, .maps-image img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* HP / Mobile: max-width 480px */
+@media (max-width: 480px) {
+  header {
+    padding: 10px 15px;
+  }
+  
+  .logo {
+    font-size: 1.2rem;
+  }
+  
+  nav a {
+    margin-left: 10px;
+    font-size: 0.85rem;
+  }
+  
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-text p {
+    font-size: 0.9rem;
+  }
+  
+  .agents-text h2, .maps-text h2 {
+    font-size: 2rem;
+  }
+  
+  .agents-text p, .maps-text p {
+    font-size: 0.9rem;
+  }
+  
+  .agent-grid.big {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  
+  .map-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
